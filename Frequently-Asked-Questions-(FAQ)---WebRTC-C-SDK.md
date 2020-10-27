@@ -51,4 +51,6 @@ You can use the `rtcPeerConnectionGetMetrics()` API and set `requestedTypeOfStat
 More questions Coming soon...
 
 ## Media and Data channel
-Coming soon
+
+#### How I measure end to end frame latency?
+The SDK does not provide any direct API to measure this. One way to do this would be to use RTP timestamp. The SDK uses producer timestamp as RTP timestamp. At the receiver end, the RTP header can be parsed for the timestamp and latency can be measured. Refer to this [issue](https://github.com/awslabs/amazon-kinesis-video-streams-webrtc-sdk-c/issues/687#issuecomment-669274565) to get more details
